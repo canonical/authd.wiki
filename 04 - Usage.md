@@ -1,4 +1,19 @@
-# authd
+# Logging in with a remote provider
+
+Once the system is configured you can log into your system using your MS Entra ID credentials and the device code flow.
+
+In the logging screen (greeter), select ```not listed``` below the user name field.
+
+Type your MS Entra ID user name. The format is ```user@domain.name```
+
+If MFA is enabled, a QR code with a code are displayed.
+
+From a second device, flash the QR code or type the URL in a web browser, then follow the authentication process from your provider.
+
+Upon successful authentication, you'll log into your system.
+
+# Commands
+## authd
 
 ```authd``` is socket activated. It means that the service starts on-demand with it received a request on a socket.
 
@@ -6,7 +21,7 @@ If you want to restart the service, you can stop it with ```systemctl stop authd
 
 Run ```/usr/libexec/authd --help``` to display the entire help.
 
-# broker
+## broker
 
 The broker is managed through the ```snap``` command. 
 
