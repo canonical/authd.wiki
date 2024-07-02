@@ -1,3 +1,32 @@
+# Installation
+
+This project consists of two components:
+* authd: The authentication daemon responsible for managing access to the authentication mechanism.
+* an identity broker: The service that handles the interface with the identity provider.
+
+
 # authd
 
+authd is delivered as a Debian package.
+
+> [!NOTE]
+> While this project is in active developement, a version for Ubuntu 24.04 is available from [authd testing PPA](https://launchpad.net/~ubuntu-enterprise-desktop/+archive/ubuntu/authd).
+> You can add this PPA to your system's Software Sources with the following commands:
+> 
+> ```{shell}
+> sudo add-apt-repository ppa:ubuntu-enterprise-desktop/authd
+> sudo apt update```
+
+Install the following Debian packages:
+
+> sudo apt install gnome-shell yaru-theme* authd
+
 # MS Entra ID broker
+
+The brokers are delivered are snap packages and available from the Snap Store.
+
+To install the MS Entra ID broker run the command:
+
+> snap install authd-msentraid
+
+At this stage you installed the main server and an identity broker to authenticate against Microsoft Entra ID.
