@@ -8,7 +8,7 @@ journalctl -u authd.service
 ```
 
 For the MS Entra ID broker entries, run:
-```{shell}
+```shell
 journalctl -u snap.msentraid-broker.msentraid-broker.service
 ```
 
@@ -17,7 +17,7 @@ For anything else or more broader investigation, use ```journalctl```.
 ## Logging verbosity
 You can increase the verbosity of the logs in different ways.
 
-Add ```debug=true``` to all the lines with ```pam_authd_exec``` in the PAM configuration files in ```/etc/pam.d/``` to increase the verbosity of the PAM messages.
+Add ```debug=true``` to all the lines with `pam_authd_exec.so` or `pam_authd.so` in the PAM configuration files in ```/etc/pam.d/``` to increase the verbosity of the PAM messages.
 
 To increase the verbosity of the service itself, edit the service file:
 
