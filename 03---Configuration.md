@@ -6,13 +6,13 @@
 
 Create the the directory that will contain the configuration file for the broker:
 
-```{shell}
-mkdir -p /etc/authd/brokers.d/
+```shell
+sudo mkdir -p /etc/authd/brokers.d/
 ```
 
-In this directory, create a configuration file named ```msentraid```. This file contains the configuration of the broker and is used to declare the brokers available on the system. Several brokers can be enabled at the same time.
+In this directory, create a configuration file named `msentraid`. This file contains the configuration of the broker and is used to declare the brokers available on the system. Several brokers can be enabled at the same time.
 
-```{ini}
+```ini
 [authd]
 # This section is used by authd to identify and communicate with the broker.
 # It should not be edited.
@@ -31,31 +31,31 @@ client_id = <CLIENT_ID>
 # home_base_dir = /home
 ```
 
-Replace ```<ISSUER_ID>``` and ```<CLIENT_ID>``` by the issuer ID and client ID retrieved from the MS Entra ID portal.
+Replace `<ISSUER_ID>` and `<CLIENT_ID>` by the issuer ID and client ID retrieved from the MS Entra ID portal.
 
 When a configuration file is added you have to restart authd:
 
-```{shell}
+```shell
 sudo systemctl restart authd
 ```
 
 When the configuration of a broker is updated, you have to restart the broker:
-```{shell}
-snap: sudo snap restart msentraid-broker
+```shell
+sudo snap restart msentraid-broker
 ```
 
 # PAM and NSS
 
-During installation of the Debian package, authd creates new entries for PAM and NSS. It also enables ```pam_mkhomedir``` to create the user's home directory on first login.
+During installation of the Debian package, authd creates new entries for PAM and NSS. It also enables [`pam_mkhomedir`](https://manpages.ubuntu.com/manpages/noble/en/man8/pam_mkhomedir.8.html) to create the user's home directory on first login.
 
-It appends ```authd``` to the file ```/etc/nsswitch.conf```
+It appends `authd` to the file `/etc/nsswitch.conf`
 
-```{raw}
+```
 passwd:         files systemd sss authd
 group:          files systemd sss authd
 shadow:         files systemd sss authd
 ```
 
-It also adds a line for ```pam_authd_exec.so``` to the PAM configuration files ```common-auth```, ```common-account``` and ```common-password``` located in ```/etc/pam.d```.
+It also adds a line for `pam_authd_exec.so /usr/libexec/authd-pam` to the PAM configuration files `common-auth`, `common-account` and `common-password` located in `/etc/pam.d`.
 
-Finally, it adds a PAM configuration file for GDM named ```/etc/pam.d/gdm-authd```. 
+Finally, it adds a PAM configuration file for GDM named `/etc/pam.d/gdm-authd`. 
