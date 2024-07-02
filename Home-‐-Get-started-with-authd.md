@@ -8,7 +8,7 @@ Authd uses brokers to interface with cloud identity providers through a DBus API
 
 The MS Entra ID broker allows you to authenticate against MS Entra ID using MFA and the device authentication flow.
 
-## System requirements
+# System requirements
 
 * Distribution: Ubuntu Desktop or Ubuntu Server 24.04 LTS
 * Architectures: amd64, arm64
