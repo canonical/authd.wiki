@@ -10,8 +10,8 @@ This project consists of two components:
 authd is delivered as a Debian package.
 
 > [!NOTE]
-> While this project is in active developement, a version for Ubuntu 24.04 is available from [authd testing PPA](https://launchpad.net/~ubuntu-enterprise-desktop/+archive/ubuntu/authd).
-> You can add this PPA to your system's Software Sources with the following commands:
+> While this project is in active developement, a version for Ubuntu 24.04 is available from the [authd testing PPA](https://launchpad.net/~ubuntu-enterprise-desktop/+archive/ubuntu/authd).
+> You can add this PPA to your system's software sources with the following commands:
 > 
 > ```{shell}
 > sudo add-apt-repository ppa:ubuntu-enterprise-desktop/authd
@@ -23,10 +23,10 @@ Install the following Debian packages:
 
 # MS Entra ID broker
 
-The brokers are delivered are snap packages and available from the Snap Store.
+The brokers are provided as Snap packages and available from the Snap Store.
 
-To install the MS Entra ID broker run the command:
+To install the MS Entra ID broker, run the following command:
 
 > snap install authd-msentraid
 
-At this stage you installed the main server and an identity broker to authenticate against Microsoft Entra ID.
+At this stage, you have installed the main service and an identity broker to authenticate against Microsoft Entra ID.
