@@ -19,7 +19,9 @@ authd is delivered as a Debian package.
 
 Install the following Debian packages:
 
-> sudo apt install gnome-shell yaru-theme* authd
+```{shell}
+sudo apt install gnome-shell yaru-theme* authd
+```
 
 # MS Entra ID broker
 
@@ -27,7 +29,9 @@ The brokers are provided as Snap packages and available from the Snap Store.
 
 To install the MS Entra ID broker, run the following command:
 
-> snap install authd-msentraid
+```{shell}
+snap install authd-msentraid
+```
 
 At this stage, you have installed the main service and an identity broker to authenticate against Microsoft Entra ID.
 
