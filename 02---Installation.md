@@ -2,7 +2,7 @@
 
 This project consists of two components:
 * authd: The authentication daemon responsible for managing access to the authentication mechanism.
-* an identity broker: The service that handles the interface with the identity provider.
+* identity brokers: The services that handle the interface with an identity provider.
 
 
 # authd
@@ -10,17 +10,18 @@ This project consists of two components:
 authd is delivered as a Debian package.
 
 > [!NOTE]
-> While this project is in active developement, a version for Ubuntu 24.04 is available from the [authd testing PPA](https://launchpad.net/~ubuntu-enterprise-desktop/+archive/ubuntu/authd).
+> While this project is in active development, a version for Ubuntu 24.04 is available from the [authd testing PPA](https://launchpad.net/~ubuntu-enterprise-desktop/+archive/ubuntu/authd). <br />
 > You can add this PPA to your system's software sources with the following commands:
 > 
-> ```{shell}
+> ```shell
 > sudo add-apt-repository ppa:ubuntu-enterprise-desktop/authd
-> sudo apt update```
+> sudo apt update
+> ```
 
-Install the following Debian packages:
+Install the following Debian packages (note that `gnome-shell` and `yaru-theme*` are only required for desktop integration, server installations may ignore them):
 
 ```{shell}
-sudo apt install gnome-shell yaru-theme* authd
+sudo apt install authd gnome-shell "yaru-theme*"
 ```
 
 # MS Entra ID broker
@@ -35,8 +36,8 @@ snap install authd-msentraid
 
 At this stage, you have installed the main service and an identity broker to authenticate against Microsoft Entra ID.
 
-After the installation of the broker, you must enable the ```config-file``` interface so the broker can read its configuration file located in ```/etc```
+After the installation of the broker, you must enable the `config-file` interface so the broker can read its configuration file located in `/etc/authd/brokers.d`
 
 ```{shell}
-sudo snap connect msentraid-broker:config-files
+sudo snap connect msentraid-broker:config-file
 ```
