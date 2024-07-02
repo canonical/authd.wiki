@@ -58,4 +58,4 @@ shadow:         files systemd sss authd
 
 It also adds a line for ```pam_authd_exec.so``` to the PAM configuration files ```common-auth```, ```common-account``` and ```common-password``` located in ```/etc/pam.d```.
 
-Finally, it adds a PAM configuration file for GDM named ````/etc/pam.d/gdm-authd```. 
+Finally, it adds a PAM configuration file for GDM named ```/etc/pam.d/gdm-authd```. 
