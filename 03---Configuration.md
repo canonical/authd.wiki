@@ -42,7 +42,7 @@ sudo systemctl restart authd
 
 When the configuration of a broker is updated, you have to restart the broker:
 ```shell
-sudo snap restart msentraid-broker
+sudo snap restart authd-msentraid
 ```
 
 # PAM and NSS
