@@ -1,6 +1,12 @@
 # Entra ID configuration
 
-> [!TODO] Document the configuration of the application on Entra ID
+Register a new application in the Microsoft Azure portal. Once the application is registered, note the `Application (client) ID` and the `Directory (tenant) ID` from the `Overview` menu. These IDs are respectively the `<CLIENT_ID>` and `<ISSUER_ID>` used in the broker configuration file described in this document.
+
+![image](https://github.com/ubuntu/authd/assets/1928546/481a946c-e1ad-4507-8c41-8b2c08265e54)
+
+In the `API permissions` menu, set the following Microsoft Graph permissions:
+![image](https://github.com/ubuntu/authd/assets/1928546/c99ab5d2-3a8a-4554-88b1-da56854e489a)
+
 
 # Broker discovery
 
