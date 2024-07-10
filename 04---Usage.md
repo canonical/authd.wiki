@@ -16,7 +16,7 @@ If MFA is enabled, a QR code with a code are displayed.
 
 From a second device, flash the QR code or type the URL in a web browser, then follow the authentication process from your provider.
 
-Upon successful authentication, you'll log into your system.
+Upon successful authentication, the user is prompted to enter a local password. This password can be used for offline authentication.
 
 # Commands
 ## authd
