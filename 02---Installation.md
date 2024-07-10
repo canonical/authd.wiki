@@ -30,13 +30,7 @@ The brokers are provided as Snap packages and available from the Snap Store.
 To install the MS Entra ID broker, run the following command:
 
 ```{shell}
-snap install authd-msentraid
+sudo snap install authd-msentraid --edge
 ```
 
 At this stage, you have installed the main service and an identity broker to authenticate against Microsoft Entra ID.
-
-After the installation of the broker, you must enable the `config-file` interface so the broker can read its configuration file located in `/etc/authd/brokers.d`
-
-```{shell}
-sudo snap connect msentraid-broker:config-file
-```
