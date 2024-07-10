@@ -2,33 +2,34 @@
 
 > [!TODO] Document the configuration of the application on Entra ID
 
-# Service configuration
+# Broker discovery
 
-Create the the directory that will contain the configuration file for the broker:
+Create the the directory that will contain the declaration files of the broker and copy the one from the Entra ID broker snap package:
 
 ```shell
 sudo mkdir -p /etc/authd/brokers.d/
+sudo cp /snap/authd-msentraid/current/conf/authd/msentraid.conf /etc/authd/brokers.d/
 ```
 
-In this directory, create a configuration file named `msentraid`. This file contains the configuration of the broker and is used to declare the brokers available on the system. Several brokers can be enabled at the same time.
+This file is used to declare the brokers available on the system. Several brokers can be enabled at the same time.
+
+# Broker configuration
+To configure the broker edit the file `/var/snap/authd-msentraid/current/broker.conf`. 
 
 ```ini
-[authd]
-# This section is used by authd to identify and communicate with the broker.
-# It should not be edited.
-name = MS EntraID Broker
-brand_icon = ${snap_base_dir}/current/broker_icon.png
-dbus_name = com.ubuntu.authd.MSEntraIDBroker
-dbus_object = /com/ubuntu/authd/MSEntraIDBroker
-
 [oidc]
 issuer = https://login.microsoftonline.com/<ISSUER_ID>/v2.0
 client_id = <CLIENT_ID>
 
+[users]
 # The directory where the home directory will be created for new users.
 # Existing users will keep their current directory.
 # The user home directory will be created in the format of {home_base_dir}/{username}
 # home_base_dir = /home
+
+# The username suffixes that are allowed to login via ssh without existing previously in the system.
+# The suffixes must be separated by commas.
+# ssh_allowed_suffixes = @example.com,@anotherexample.com
 ```
 
 Replace `<ISSUER_ID>` and `<CLIENT_ID>` by the issuer ID and client ID retrieved from the MS Entra ID portal.
