@@ -6,7 +6,13 @@ In the logging screen (greeter), select ```not listed``` below the user name fie
 
 Type your MS Entra ID user name. The format is ```user@domain.name```
 
+Select the broker `Microsoft Entra ID`
+
+![image](https://github.com/ubuntu/authd/assets/1928546/153f2d85-b5ed-4fb2-802c-ad0a10f0e598)
+
 If MFA is enabled, a QR code with a code are displayed.
+
+![image](https://github.com/ubuntu/authd/assets/1928546/94daf869-2fcb-47e8-aeb9-2f71ff0c3ff9)
 
 From a second device, flash the QR code or type the URL in a web browser, then follow the authentication process from your provider.
 
