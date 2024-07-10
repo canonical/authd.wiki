@@ -20,6 +20,14 @@ Upon successful authentication, the user is prompted to enter a local password. 
 
 ![image](https://github.com/ubuntu/authd/assets/1928546/c69862c1-9adf-4a07-8f9a-5dada3826a6c)
 
+# Groups management
+[!TODO]
+
+## Remote groups
+[!TODO]
+
+## Assigning a system group
+[!TODO]
 
 # Commands
 ## authd
