@@ -52,19 +52,3 @@ When the configuration of a broker is updated, you have to restart the broker:
 ```shell
 sudo snap restart authd-msentraid
 ```
-
-# PAM and NSS
-
-During installation of the Debian package, authd creates new entries for PAM and NSS. It also enables [`pam_mkhomedir`](https://manpages.ubuntu.com/manpages/noble/en/man8/pam_mkhomedir.8.html) to create the user's home directory on first login.
-
-It appends `authd` to the file `/etc/nsswitch.conf`
-
-```
-passwd:         files systemd sss authd
-group:          files systemd sss authd
-shadow:         files systemd sss authd
-```
-
-It also adds a line for `pam_authd_exec.so /usr/libexec/authd-pam` to the PAM configuration files `common-auth`, `common-account` and `common-password` located in `/etc/pam.d`.
-
-Finally, it adds a PAM configuration file for GDM named `/etc/pam.d/gdm-authd`. 
