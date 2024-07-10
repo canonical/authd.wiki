@@ -14,7 +14,7 @@ sudo cp /snap/authd-msentraid/current/conf/authd/msentraid.conf /etc/authd/broke
 This file is used to declare the brokers available on the system. Several brokers can be enabled at the same time.
 
 # Broker configuration
-To configure the broker edit the file `/var/snap/authd-msentraid/current/broker.conf`. 
+To configure the broker edit the file `/var/snap/authd-msentraid/current/broker.conf`: 
 
 ```ini
 [oidc]
