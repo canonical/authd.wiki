@@ -9,7 +9,7 @@ journalctl -u authd.service
 
 For the MS Entra ID broker entries, run:
 ```shell
-journalctl -u snap.msentraid-broker.msentraid-broker.service
+journalctl -u snap.authd-msentraid.authd-msentraid.service
 ```
 
 For anything else or more broader investigation, use ```journalctl```.
