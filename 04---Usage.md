@@ -18,6 +18,9 @@ From a second device, flash the QR code or type the URL in a web browser, then f
 
 Upon successful authentication, the user is prompted to enter a local password. This password can be used for offline authentication.
 
+![image](https://github.com/ubuntu/authd/assets/1928546/c69862c1-9adf-4a07-8f9a-5dada3826a6c)
+
+
 # Commands
 ## authd
 
