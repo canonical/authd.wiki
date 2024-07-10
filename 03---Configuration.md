@@ -1,14 +1,3 @@
-# Entra ID configuration
-
-Register a new application in the Microsoft Azure portal. Once the application is registered, note the `Application (client) ID` and the `Directory (tenant) ID` from the `Overview` menu. These IDs are respectively the `<CLIENT_ID>` and `<ISSUER_ID>` used in the broker configuration file described in this document.
-
-![image](https://github.com/ubuntu/authd/assets/1928546/a2ae5f7b-108e-4679-9b58-caf5661535f9)
-
-
-In the `API permissions` menu, set the following Microsoft Graph permissions:
-![image](https://github.com/ubuntu/authd/assets/1928546/c99ab5d2-3a8a-4554-88b1-da56854e489a)
-
-
 # Broker discovery
 
 Create the the directory that will contain the declaration files of the broker and copy the one from the Entra ID broker snap package:
@@ -19,6 +8,18 @@ sudo cp /snap/authd-msentraid/current/conf/authd/msentraid.conf /etc/authd/broke
 ```
 
 This file is used to declare the brokers available on the system. Several brokers can be enabled at the same time.
+
+
+# Entra ID configuration
+
+Register a new application in the Microsoft Azure portal. Once the application is registered, note the `Application (client) ID` and the `Directory (tenant) ID` from the `Overview` menu. These IDs are respectively the `<CLIENT_ID>` and `<ISSUER_ID>` used in the broker configuration file described in this document.
+
+![image](https://github.com/ubuntu/authd/assets/1928546/a2ae5f7b-108e-4679-9b58-caf5661535f9)
+
+
+In the `API permissions` menu, set the following Microsoft Graph permissions:
+![image](https://github.com/ubuntu/authd/assets/1928546/c99ab5d2-3a8a-4554-88b1-da56854e489a)
+
 
 # Broker configuration
 To configure the broker edit the file `/var/snap/authd-msentraid/current/broker.conf`: 
