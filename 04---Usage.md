@@ -22,7 +22,11 @@ Upon successful authentication, the user is prompted to enter a local password. 
 
 # Groups management
 
+In our example the user `authd test` is a member of the following Azure groups:
+
 ![image](https://github.com/ubuntu/authd/assets/1928546/5f994ae6-7473-4af3-8d1f-64c9dd2e10f8)
+
+This translates to the following unix groups on the local machine:
 
 ```
 ~$ groups
