@@ -33,10 +33,10 @@ This translates to the following unix groups on the local machine:
 aadtest-testauthd@uaadtest.onmicrosoft.com sudo azure_oidc_test
 ```
 
-There are three types of group:
-1. Primary group: Created automatically based on the user name
-1. Machine system group: Group local to the machine prefixed with `linux-`. For instance if the user is a member of the Azure group `linux-sudo`, they will be a member of the `sudo` group locally.
-1. Remote group: All the other Azure groups the user is a member of.
+There are three types of groups:
+1. **Primary group**: Created automatically based on the user name
+1. **Local group**: Group local to the machine prefixed with `linux-`. For instance if the user is a member of the Azure group `linux-sudo`, they will be a member of the `sudo` group locally.
+1. **Remote group**: All the other Azure groups the user is a member of.
 
 # Commands
 ## authd
