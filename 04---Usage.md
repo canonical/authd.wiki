@@ -21,13 +21,18 @@ Upon successful authentication, the user is prompted to enter a local password. 
 ![image](https://github.com/ubuntu/authd/assets/1928546/c69862c1-9adf-4a07-8f9a-5dada3826a6c)
 
 # Groups management
-[!TODO]
 
-## Remote groups
-[!TODO]
+![image](https://github.com/ubuntu/authd/assets/1928546/5f994ae6-7473-4af3-8d1f-64c9dd2e10f8)
 
-## Assigning a system group
-[!TODO]
+```
+~$ groups
+aadtest-testauthd@uaadtest.onmicrosoft.com sudo azure_oidc_test
+```
+
+There are three types of group:
+1. Primary group: Created automatically based on the user name
+1. Machine system group: Group local to the machine prefixed with `linux-`. For instance if the user is a member of the Azure group `linux-sudo`, they will be a member of the `sudo` group locally.
+1. Remote group: All the other Azure groups the user is a member of.
 
 # Commands
 ## authd
