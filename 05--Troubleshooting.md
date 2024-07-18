@@ -38,5 +38,20 @@ and add ```-vv``` to the exec command:
 ExecStart=/usr/libexec/authd -vv
 ```
 
+# Switch the snap to the edge channel
+
+Maybe your issue is already fixed! You should give a try to the edge channel of the broker snap. You can easily do that with:
+
+```{shell}
+snap switch authd-msentraid --edge
+snap restart authd-msentraid
+```
+
+Keep in mind that this version is not tested and may be incompatible with current released authd. You should switch back anyway to the stable channel after testing it:
+
+```{shell}
+snap switch authd-msentraid --stable
+snap restart authd-msentraid
+```
 
 # Common issues
