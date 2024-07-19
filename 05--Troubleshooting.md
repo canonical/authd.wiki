@@ -30,13 +30,30 @@ Export `AUTHD_NSS_INFO=stderr` environment variable on any program using the aut
 To increase the verbosity of the service itself, edit the service file:
 
 ```{shell}
-sudo  systemctl edit authd.service
+sudo systemctl edit authd.service
 ```
 
 and add ```-vv``` to the exec command:
 ```
 ExecStart=/usr/libexec/authd -vv
 ```
+
+Then, you need to restart the service with `sudo systemctl restart authd`.
+
+### authd-msentraid service
+
+To increase the verbosity of the broker service, edit the service file:
+
+```{shell}
+sudo systemctl edit snap.authd-msentraid.authd-msentraid.service
+```
+
+and add ```-vv``` to the exec command:
+```
+ExecStart=/usr/bin/snap run authd-msentraid -vv
+```
+
+Then, you need to restart the service with `snap restart authd-msentraid`.
 
 # Switch the snap to the edge channel
 
