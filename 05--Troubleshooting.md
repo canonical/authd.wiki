@@ -19,7 +19,7 @@ You can increase the verbosity of the logs in different ways.
 
 ### PAM module
 
-Add ```debug=true``` to all the lines with `pam_authd_exec.so` or `pam_authd.so` in the PAM configuration files in ```/etc/pam.d/``` to increase the verbosity of the PAM messages.
+Add ```debug=true``` to all the lines with `pam_authd_exec.so` or `pam_authd.so` in the PAM configuration files (`common-auth`, `gdm-authd`...) in ```/etc/pam.d/``` to increase the verbosity of the PAM messages.
 
 ### NSS module
 
