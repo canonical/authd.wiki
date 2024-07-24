@@ -20,7 +20,7 @@ Register a new application in the Microsoft Azure portal. Once the application i
 Under `Manage`, in the `API permissions` menu, set the following Microsoft Graph permissions:
 ![image](https://github.com/ubuntu/authd/assets/1928546/c99ab5d2-3a8a-4554-88b1-da56854e489a)
 
-Make sure the API permissions are **delegated**.
+Ensure the API permission type is set to **Delegated** for each permission.
 
 Finally, as the supported authentication mecanism is the device workflow, you need to allow the public client workflows. Under `Manage`, in the `Authentication` menu, under `Advanced settings`, ensure that `Allow public client flows` is set to Yes.
 
