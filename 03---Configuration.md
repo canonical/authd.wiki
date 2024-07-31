@@ -22,7 +22,7 @@ Under `Manage`, in the `API permissions` menu, set the following Microsoft Graph
 
 Ensure the API permission type is set to **Delegated** for each permission.
 
-Finally, as the supported authentication mecanism is the device workflow, you need to allow the public client workflows. Under `Manage`, in the `Authentication` menu, under `Advanced settings`, ensure that `Allow public client flows` is set to Yes.
+Finally, as the supported authentication mechanism is the device workflow, you need to allow the public client workflows. Under `Manage`, in the `Authentication` menu, under `Advanced settings`, ensure that `Allow public client flows` is set to Yes.
 
 # Broker configuration
 To configure the broker edit the file `/var/snap/authd-msentraid/current/broker.conf`: 
