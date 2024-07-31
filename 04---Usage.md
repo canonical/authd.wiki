@@ -2,7 +2,7 @@
 
 Once the system is configured you can log into your system using your MS Entra ID credentials and the device code flow.
 
-In the logging screen (greeter), select ```not listed``` below the user name field.
+In the login screen (greeter), select ```not listed``` below the user name field.
 
 Type your MS Entra ID user name. The format is ```user@domain.name```
 
@@ -10,7 +10,7 @@ Select the broker `Microsoft Entra ID`
 
 ![image](https://github.com/ubuntu/authd/assets/1928546/153f2d85-b5ed-4fb2-802c-ad0a10f0e598)
 
-If MFA is enabled, a QR code with a code are displayed.
+If MFA is enabled, a QR code and a login code are displayed.
 
 ![image](https://github.com/ubuntu/authd/assets/1928546/94daf869-2fcb-47e8-aeb9-2f71ff0c3ff9)
 
@@ -41,9 +41,9 @@ There are three types of groups:
 # Commands
 ## authd
 
-```authd``` is socket activated. It means that the service starts on-demand with it received a request on a socket.
+```authd``` is socket-activated. It means that the service starts on-demand when it receives a request on a socket.
 
-If you want to restart the service, you can stop it with ```systemctl stop authd``` and it will restart automatically on next message it receives.
+If you want to restart the service, you can stop it with ```systemctl stop authd``` and it will restart automatically on the next message it receives.
 
 Run ```/usr/libexec/authd --help``` to display the entire help.
 
@@ -51,7 +51,7 @@ Run ```/usr/libexec/authd --help``` to display the entire help.
 
 The broker is managed through the ```snap``` command. 
 
-The main operation is to restart the broker to reload the configuration when it changed. You can reload the broker with the command:
+The main operation is to restart the broker to reload the configuration when it has changed. You can reload the broker with the command:
 
 ```{shell}
 snap restart authd-msentraid
