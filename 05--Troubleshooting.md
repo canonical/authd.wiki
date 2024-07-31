@@ -38,7 +38,7 @@ and add ```-vv``` to the exec command:
 ExecStart=/usr/libexec/authd -vv
 ```
 
-Then, you need to restart the service with `sudo systemctl restart authd`.
+Then you need to restart the service with `sudo systemctl restart authd`.
 
 ### authd-msentraid service
 
@@ -48,23 +48,23 @@ To increase the verbosity of the broker service, edit the service file:
 sudo systemctl edit snap.authd-msentraid.authd-msentraid.service
 ```
 
-and add ```-vv``` to the exec command:
+Make sure to add ```-vv``` to the exec command:
 ```
 ExecStart=/usr/bin/snap run authd-msentraid -vv
 ```
 
-Then, you need to restart the service with `snap restart authd-msentraid`.
+You will then need to restart the service with `snap restart authd-msentraid`.
 
 # Switch the snap to the edge channel
 
-Maybe your issue is already fixed! You should give a try to the edge channel of the broker snap. You can easily do that with:
+Maybe your issue is already fixed! You should try switching to the edge channel of the broker snap. You can easily do that with:
 
 ```{shell}
 snap switch authd-msentraid --edge
 snap restart authd-msentraid
 ```
 
-Keep in mind that this version is not tested and may be incompatible with current released authd. You should switch back anyway to the stable channel after testing it:
+Keep in mind that this version is not tested and may be incompatible with current released version of authd. You should switch back to stable after trying the edge channel:
 
 ```{shell}
 snap switch authd-msentraid --stable
