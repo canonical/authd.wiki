@@ -38,7 +38,7 @@ client_id = <CLIENT_ID>
 ssh_allowed_suffixes = <ALLOWED DOMAINS>
 ```
 
- You can set several domains separated by a comma. The domain names must be prefixed by a `@`. For instance:
+ You can set several domains separated by a comma. For instance:
 
 ```
 ssh_allowed_suffixes = @example.com,@ubuntu.com
