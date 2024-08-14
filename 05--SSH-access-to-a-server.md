@@ -10,7 +10,9 @@ UsePAM yes
 KbdInteractiveAuthentication yes
 ```
 
-and restart the SSH server:
+Alternatively you can directly set the keys in the sshd configuration file `/etc/ssh/sshd_config`.
+
+Then restart the SSH server:
 
 ```
 sudo systemctl restart ssh
