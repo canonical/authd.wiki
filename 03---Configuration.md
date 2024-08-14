@@ -14,8 +14,17 @@ This file is used to declare the brokers available on the system. Several broker
 
 Register a new application in the Microsoft Azure portal. Once the application is registered, note the `Application (client) ID` and the `Directory (tenant) ID` from the `Overview` menu. These IDs are respectively the `<CLIENT_ID>` and `<ISSUER_ID>` used in the broker configuration file described in this document.
 
-![image](https://github.com/ubuntu/authd/assets/1928546/a2ae5f7b-108e-4679-9b58-caf5661535f9)
+To register a new application, in Entra, select the menu `Identity > Applications > App registration`
 
+![image](https://github.com/user-attachments/assets/974e2e99-d0ea-4f91-965f-1a6637bf1135)
+
+Then `New registration`
+
+![image](https://github.com/user-attachments/assets/b51127ab-4af2-4b69-8ab6-bf2418d1eb5f)
+
+And configure it as follow:
+
+![image](https://github.com/ubuntu/authd/assets/1928546/a2ae5f7b-108e-4679-9b58-caf5661535f9)
 
 Under `Manage`, in the `API permissions` menu, set the following Microsoft Graph permissions:
 ![image](https://github.com/ubuntu/authd/assets/1928546/c99ab5d2-3a8a-4554-88b1-da56854e489a)
