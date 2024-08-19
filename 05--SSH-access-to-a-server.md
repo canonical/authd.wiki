@@ -46,8 +46,11 @@ ssh_allowed_suffixes = @example.com,@ubuntu.com
 
 # Usage
  
-Once this is all set up, you can ssh to the server in the same way you'd do with any server:
+Once this is all set up, you can ssh to the server in the same way you'd do with any server: `ssh <username>@<host>`. The format of `<username>` is the user handle on Entra ID such as `user@domain.tld`.
 
-`ssh <username>@<host>`. The format of `<username>` is the user handle on Entra ID such as `user@domain.tld`.
+For instance:
+```
+ssh user@domain.tdl@remote.host
+```
 
 ![image](https://github.com/user-attachments/assets/d5d64f4e-6b97-46e7-b33b-737e73f7d70d)
