@@ -46,4 +46,4 @@ ssh_allowed_suffixes = @example.com,@ubuntu.com
 
 # Usage
  
-TODO
+![image](https://github.com/user-attachments/assets/d5d64f4e-6b97-46e7-b33b-737e73f7d70d)
