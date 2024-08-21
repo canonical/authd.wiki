@@ -69,4 +69,4 @@ sudo snap restart authd-msentraid
 
 # System configuration
 
-By default on Ubuntu, the login timeout is 60s. This may be a bit short for a device code flow authentication. It can be set to a different value by changing the value of `LOGIN_TIMEOUT` in `/etc/logins.def`
+By default on Ubuntu, the login timeout is 60s. This may be a bit short for a device code flow authentication. It can be set to a different value by changing the value of `LOGIN_TIMEOUT` in `/etc/login.defs`
