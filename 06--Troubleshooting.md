@@ -12,6 +12,11 @@ For the MS Entra ID broker entries, run:
 journalctl -u snap.authd-msentraid.authd-msentraid.service
 ```
 
+For the GDM integration:
+```shell
+journalctl /usr/bin/gnome-shell
+```
+
 For anything else or more broader investigation, use ```journalctl```.
 
 ## Logging verbosity
@@ -19,7 +24,7 @@ You can increase the verbosity of the logs in different ways.
 
 ### PAM module
 
-Add ```debug=true``` to all the lines with `pam_authd_exec.so` or `pam_authd.so` in the PAM configuration files (`common-auth`, `gdm-authd`...) in ```/etc/pam.d/``` to increase the verbosity of the PAM messages.
+Append ```debug=true``` to all the lines with `pam_authd_exec.so` or `pam_authd.so` in the PAM configuration files (`common-auth`, `gdm-authd`...) in ```/etc/pam.d/``` to increase the verbosity of the PAM messages.
 
 ### NSS module
 
@@ -39,6 +44,20 @@ ExecStart=/usr/libexec/authd -vv
 ```
 
 Then you need to restart the service with `sudo systemctl restart authd`.
+
+### GDM
+
+Ensure the lines in `/etc/gdm3/custom.conf` are not commented:
+
+```ini
+[debug]
+# Uncomment the line below to turn on debugging
+# More verbose logs
+# Additionally lets the X server dump core if it crashes
+Enable=true
+```
+
+Then you need to restart the service with `sudo systemctl restart gdm`.
 
 ### authd-msentraid service
 
