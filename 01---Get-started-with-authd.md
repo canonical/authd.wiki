@@ -10,5 +10,5 @@ The [MS Entra ID broker](https://github.com/ubuntu/oidc-broker) allows you to au
 
 # System requirements
 
-* Distribution: Ubuntu Desktop or Ubuntu Server 24.04 LTS
+* Distribution: Ubuntu Desktop 24.04 LTS or Ubuntu Server 24.04 LTS
 * Architectures: amd64, arm64
