@@ -80,14 +80,14 @@ Maybe your issue is already fixed! You should try switching to the edge channel 
 
 ```{shell}
 snap switch authd-msentraid --edge
-snap restart authd-msentraid
+snap refresh authd-msentraid
 ```
 
 Keep in mind that this version is not tested and may be incompatible with current released version of authd. You should switch back to stable after trying the edge channel:
 
 ```{shell}
 snap switch authd-msentraid --stable
-snap restart authd-msentraid
+snap refresh authd-msentraid
 ```
 
 # Common issues
