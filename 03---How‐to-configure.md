@@ -22,16 +22,17 @@ Then `New registration`
 
 ![image](https://github.com/user-attachments/assets/b51127ab-4af2-4b69-8ab6-bf2418d1eb5f)
 
-And configure it as follow:
+And configure it as follows:
 
 ![image](https://github.com/ubuntu/authd/assets/1928546/a2ae5f7b-108e-4679-9b58-caf5661535f9)
 
 Under `Manage`, in the `API permissions` menu, set the following Microsoft Graph permissions:
+
 ![image](https://github.com/ubuntu/authd/assets/1928546/c99ab5d2-3a8a-4554-88b1-da56854e489a)
 
 Ensure the API permission type is set to **Delegated** for each permission.
 
-Finally, as the supported authentication mechanism is the device workflow, you need to allow the public client workflows. Under `Manage`, in the `Authentication` menu, under `Advanced settings`, ensure that `Allow public client flows` is set to Yes.
+Finally, as the supported authentication mechanism is the device workflow, you need to allow the public client workflows. Under `Manage`, in the `Authentication` menu, under `Advanced settings`, ensure that `Allow public client flows` is set to **Yes**.
 
 [The Microsoft documentation](https://learn.microsoft.com/en-us/entra/identity-platform/quickstart-register-app) provides detailed instructions for registering an application with the Microsoft identity platform.
 
@@ -63,10 +64,11 @@ sudo systemctl restart authd
 ```
 
 When the configuration of a broker is updated, you have to restart the broker:
+
 ```shell
 sudo snap restart authd-msentraid
 ```
 
 # System configuration
 
-By default on Ubuntu, the login timeout is 60s. This may be a bit short for a device code flow authentication. It can be set to a different value by changing the value of `LOGIN_TIMEOUT` in `/etc/login.defs`
+By default on Ubuntu, the login timeout is 60s. This may be too brief for a device code flow authentication. It can be set to a different value by changing the value of `LOGIN_TIMEOUT` in `/etc/login.defs`
