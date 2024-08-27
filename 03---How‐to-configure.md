@@ -1,6 +1,6 @@
 # Broker discovery
 
-Create the the directory that will contain the declaration files of the broker and copy the one from the Entra ID broker snap package:
+Create the directory that will contain the declaration files of the broker and copy the one from the Entra ID broker snap package:
 
 ```shell
 sudo mkdir -p /etc/authd/brokers.d/
