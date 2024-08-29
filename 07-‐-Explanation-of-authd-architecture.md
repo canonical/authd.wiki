@@ -1,5 +1,9 @@
 # Architecture components
 
+Authd acts as an interface between the host system, external identity providers, and the system's standard authentication mechanisms. It caches remote information to allow offline access and improved performance.
+
+The diagram below illustrates the components of authd and their communication methods:
+
 ![isoflow-export-2024-08-29T11_29_26 705Z](https://github.com/user-attachments/assets/51408b3c-4458-451e-9680-da12b6693b52)
 
 The architecture of authd consists of the following components:
