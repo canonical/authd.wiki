@@ -17,5 +17,9 @@ The architecture of authd consists of the following components:
 # Main principles
 
 The platform (Ubuntu Desktop, Ubuntu Server or cloud) describes its capabilities and current state, including graphical interface availability, online status, and other general features such as TPM, smartcard, or biometry.
+
 The broker, acting as the decision maker, considers its own capabilities and current states to select the appropriate workflow. It can also consider specific decision factors, such as temporarily avoiding full MFA (Multi-Factor Authentication) or allowing offline cached authentication for a specified duration.
+
 The broker is a trusted component within the system and serves as the interface with the identity provider.
+
+[TBC]
