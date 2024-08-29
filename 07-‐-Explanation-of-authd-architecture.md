@@ -3,15 +3,16 @@
 ![isoflow-export-2024-08-29T11_29_26 705Z](https://github.com/user-attachments/assets/51408b3c-4458-451e-9680-da12b6693b52)
 
 The architecture of authd consists of the following components:
-* Broker: Trusted component running on the host and serving as an interface with the identity provider
-* Authentication Daemon: Daemon that manages access to the authentication service (e.g. SSSD)
-* PAM Module: Libraries that handle the authentication tasks of applications on the system. In this case.
-  * It can be the GDM process, which will then communicate with the following components
+* An **identity broker**: It is a trusted component running on the host and serving as an interface with the identity provider. There can be one or several enabled on the system.
+* The **Authentication Daemon** (authd): It is the daemon that manages the access to the authentication service.
+* A **PAM module**: It is the library that handles the authentication tasks of applications on the system. In this case.
+  * It can be the GDM process, which will then communicate with the following components:
     * Gnome Shell: Graphical shell for the GNOME desktop
     * Webview (not available yet): Offscreen screen process that renders web content.
   * Any other in process (login, ssh, sudo):
     * The capability detection will be done directly by the PAM module itself in most cases. It could communicate with other processes like a webview or an application.
- * Identity Provider: Service that manages digital identities
+* An **NSS module**: It provides the mechanism to retrieve user information from the authd cache.
+* The **Identity Provider**: It is the remote service that manages digital identities, for instance Microsoft Entra ID. One or several providers can be enabled at the same time. 
 
 # Main principles
 
