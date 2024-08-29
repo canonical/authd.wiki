@@ -18,7 +18,13 @@ The architecture of authd consists of the following components:
 * An **NSS module**: It provides the mechanism to retrieve user information from the authd cache.
 * The **Identity Provider**: It is the remote service that manages digital identities, for instance Microsoft Entra ID. One or several providers can be enabled at the same time. 
 
-# Main principles
+# Inter-process commununication
+
+Internal components of `authd`, such as PAM and NSS modules, communicate over gRPC. gRPC delivers high performance, supports multiple languages, ensures consistency with strongly-typed APIs, and offers native streaming and built-in security for efficient and secure communication in distributed systems.
+
+The communication between `authd` and the brokers is done over DBus. DBus supports message broadcasting, and enables efficient resource sharing. It provides a unified mechanism for applications to discover and use services, enhancing system integration and reducing complexity. The communication only goes from the authentication daemon to the broker, which responds to requests. The transactions are encrypted.
+
+# Capabilities negociation
 
 The platform (Ubuntu Desktop, Ubuntu Server or cloud) describes its capabilities and current state, including graphical interface availability, online status, and other general features such as TPM, smartcard, or biometry.
 
