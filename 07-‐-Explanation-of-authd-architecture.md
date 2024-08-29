@@ -24,12 +24,12 @@ Internal components of `authd`, such as PAM and NSS modules, communicate over gR
 
 The communication between `authd` and the brokers is done over DBus. DBus supports message broadcasting, and enables efficient resource sharing. It provides a unified mechanism for applications to discover and use services, enhancing system integration and reducing complexity. The communication only goes from the authentication daemon to the broker, which responds to requests. The transactions are encrypted.
 
-# Capabilities negociation
+# Capabilities negotiation
 
-The platform (Ubuntu Desktop, Ubuntu Server or cloud) describes its capabilities and current state, including graphical interface availability, online status, and other general features such as TPM, smartcard, or biometry.
+The platform (whether Ubuntu Desktop, Ubuntu Server, or cloud) describes its capabilities and current state, including the availability of a graphical interface, online status, and other general features such as TPM, smartcard, or biometric support.
 
-The broker, acting as the decision maker, considers its own capabilities and current states to select the appropriate workflow. It can also consider specific decision factors, such as temporarily avoiding full MFA (Multi-Factor Authentication) or allowing offline cached authentication for a specified duration.
+The broker, acting as the decision-maker, evaluates its capabilities and current state to select the appropriate workflow. It can also consider specific decision factors, such as temporarily bypassing full MFA or permitting offline cached authentication for a specified duration.
 
 The broker is a trusted component within the system and serves as the interface with the identity provider.
 
-[TBC]
+On or more brokers can be enabled simultaneously.
