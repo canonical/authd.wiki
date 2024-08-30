@@ -50,7 +50,7 @@ Once this is all set up, you can ssh to the server in the same way you'd do with
 
 For instance:
 ```
-ssh user@domain.tdl@remote.host
+ssh user@domain.tld@remote.host
 ```
 
 ![image](https://github.com/user-attachments/assets/d5d64f4e-6b97-46e7-b33b-737e73f7d70d)
