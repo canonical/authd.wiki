@@ -4,7 +4,7 @@ Authd acts as an interface between the host system, external identity providers,
 
 The diagram below illustrates the components of authd and their communication methods:
 
-![isoflow-export-2024-08-29T11_29_26 705Z](https://github.com/user-attachments/assets/dcdb9878-178e-4375-827c-1bd0dbbb08ad)
+![isoflow-export-2024-08-30T13_44_31 725Z](https://github.com/user-attachments/assets/35616c95-735b-42a4-9ce9-8b6d731e8fc9)
 
 The architecture of authd consists of the following components:
 * An **Identity broker**: a trusted component running on the host and serving as an interface with the identity provider. There can be one or several enabled on the system.
