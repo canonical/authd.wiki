@@ -1,35 +1,44 @@
+Authd can help organisations ensure secure identity and access management by enabling seamless cloud-based authentication of Ubuntu machines.
+Here we explain the architecture of authd and some of its design decisions.
+Links are provided at the end to support further reading.
+
 # Architecture components
 
-Authd acts as an interface between the host system, external identity providers, and the system's standard authentication mechanisms. It caches remote information to allow offline access and improved performance.
+Authd acts as an interface between the host system and external identity providers. 
+Remote information is cached when authenticating with authd, which improves performance while also facilitating offline access.
 
 The diagram below illustrates the components of authd and their communication methods:
 
 ![isoflow-export-2024-08-30T13_44_31 725Z](https://github.com/user-attachments/assets/35616c95-735b-42a4-9ce9-8b6d731e8fc9)
 
 The architecture of authd consists of the following components:
-* An **Identity broker**: a trusted component running on the host and serving as an interface with the identity provider. There can be one or several enabled on the system.
-* The **Authentication Daemon** (authd): a daemon that manages access to the authentication service.
-* A **PAM module**: the library that handles the authentication tasks of applications on the system. In this case:
-  * It can be the GDM process, which will then communicate with the following components:
-    * Gnome Shell: Graphical shell for the GNOME desktop
-    * Webview (not available yet): Offscreen screen process that renders web content.
-  * Any other in process (login, ssh, sudo):
-    * The capability detection will be done directly by the PAM module itself in most cases. It could communicate with other processes like a webview or an application.
-* An **NSS module**: a module that provides the mechanism to retrieve user information from the authd cache.
-* The **Identity Provider**: the remote service that manages digital identities, such as Microsoft Entra ID. One or several providers can be enabled at the same time. 
 
-# Inter-process communication
+* The **authentication daemon** (authd): a daemon that runs on the host and manages access to the authentication service.
+* An **identity broker**: a trusted component running on the host and serving as an interface with the identity provider.
+* The **identity provider**: the remote service that manages digital identities, such as Microsoft Entra ID.
+* A **PAM module**: the library that handles the authentication tasks of applications on the system. The authentication tasks that are currently handled by PAM include GDM, login, ssh and sudo. Support for webview is being developed. 
+* An **NSS module**: a module that queries authd to retrieve user information from the cache.
 
-Internal components of `authd`, such as PAM and NSS modules, communicate over gRPC. gRPC delivers high performance, supports multiple languages, and ensures consistency with strongly-typed APIs. It also offers native streaming and built-in security for efficient and secure communication in distributed systems.
-
-The communication between `authd` and the brokers is done over DBus. DBus supports message broadcasting and enables efficient resource sharing. It provides a unified mechanism for applications to discover and use services, enhancing system integration and reducing complexity. The communication only goes from the authentication daemon to the broker, which responds to requests. The transactions are encrypted.
+> [!NOTE]  
+> One or multiple identity brokers and identity providers can be enabled at the same time.
 
 # Capabilities negotiation
 
-The platform (whether Ubuntu Desktop, Ubuntu Server, or cloud) describes its capabilities and current state, including the availability of a graphical interface, online status, and other general features such as TPM, smartcard, or biometric support.
+The platform (whether Ubuntu Desktop, Ubuntu Server, or Ubuntu cloud instance) describes its capabilities and current state, including the availability of a graphical interface, online status, and other general features such as TPM, smartcard, or biometric support.
 
 The broker, acting as the decision-maker, evaluates its capabilities and current state to select the appropriate workflow. It can also consider specific decision factors, such as temporarily bypassing full MFA or permitting offline cached authentication for a specified duration.
 
 The broker is a trusted component within the system and serves as the interface with the identity provider.
 
-One or more brokers can be enabled simultaneously.
+# Inter-process communication
+
+Internal components of authd, such as PAM and NSS modules, communicate over gRPC. The advantage of gRPC is that it delivers high performance and native streaming, with built-in security for efficient and secure communication in distributed systems.
+
+The communication between authd and the brokers is done over DBus. DBus supports message broadcasting and enables efficient resource sharing. The communication only goes from the authentication daemon to the broker, which responds to requests. The transactions are encrypted, ensuring that communications between the broker and authd are secure.
+
+## Links
+
+* [Microsoft Entra fundamentals documentation](https://learn.microsoft.com/en-us/entra/fundamentals/)  
+* [OpenID Connect (OIDC) on the Microsoft identity platform](https://learn.microsoft.com/en-us/entra/identity-platform/v2-protocols-oidc)   
+* [What is OpenID Connect and what do you use it for? \- Auth0](https://auth0.com/intro-to-iam/what-is-openid-connect-oidc)  
+* [What Is OpenID Connect (OIDC)? | Microsoft Security](https://www.microsoft.com/en-us/security/business/security-101/what-is-openid-connect-oidc) 
