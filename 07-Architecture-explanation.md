@@ -36,7 +36,7 @@ Internal components of authd, such as PAM and NSS modules, communicate over gRPC
 
 The communication between authd and the brokers is done over DBus. DBus supports message broadcasting and enables efficient resource sharing. The communication only goes from the authentication daemon to the broker, which responds to requests. The transactions are encrypted, ensuring that communications between the broker and authd are secure.
 
-## Links
+# Links
 
 * [Microsoft Entra fundamentals documentation](https://learn.microsoft.com/en-us/entra/fundamentals/)  
 * [OpenID Connect (OIDC) on the Microsoft identity platform](https://learn.microsoft.com/en-us/entra/identity-platform/v2-protocols-oidc)   
