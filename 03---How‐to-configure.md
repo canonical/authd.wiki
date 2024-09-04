@@ -24,7 +24,7 @@ Then `New registration`
 
 And configure it as follows:
 
-![image](https://github.com/ubuntu/authd/assets/1928546/a2ae5f7b-108e-4679-9b58-caf5661535f9)
+![image](https://github.com/user-attachments/assets/3b58acf2-17a5-4356-ab9e-a5a5dfefd482)
 
 Under `Manage`, in the `API permissions` menu, set the following Microsoft Graph permissions:
 
