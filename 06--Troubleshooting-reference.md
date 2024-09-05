@@ -38,8 +38,10 @@ To increase the verbosity of the service itself, edit the service file:
 sudo systemctl edit authd.service
 ```
 
-and add ```-vv``` to the exec command:
+Add the following lines to the override file and make sure to add `-vv` at the end of the `authd` command:
 ```
+[Service]
+ExecStart=
 ExecStart=/usr/libexec/authd -vv
 ```
 
@@ -67,8 +69,11 @@ To increase the verbosity of the broker service, edit the service file:
 sudo systemctl edit snap.authd-msentraid.authd-msentraid.service
 ```
 
-Make sure to add ```-vv``` to the exec command:
+Add the following lines to the override file and make sure to add `-vv` to the exec command:
+
 ```
+[Service]
+ExecStart=
 ExecStart=/usr/bin/snap run authd-msentraid -vv
 ```
 
