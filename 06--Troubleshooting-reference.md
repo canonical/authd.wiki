@@ -95,4 +95,4 @@ snap switch authd-msentraid --stable
 snap refresh authd-msentraid
 ```
 
-# Common issues
+# Common issues and limitations
