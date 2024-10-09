@@ -96,3 +96,9 @@ snap refresh authd-msentraid
 ```
 
 # Common issues and limitations
+
+## File ownership on shared network resources (e.g. NFS)
+
+The user and group IDs assigned by authd are currently not guaranteed to be the same on different systems, so the same user can be assigned a different UID on different systems. That means that shared network resources like NFS which rely on UIDs and GIDs for access are currently not supported, because users might not be able to access their own files and might even be able to access files they should not be able to access.
+
+We are looking into how we can support this in the future.
