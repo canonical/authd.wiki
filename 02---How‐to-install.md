@@ -20,7 +20,7 @@ authd is delivered as a Debian package.
 Install the following Debian packages (note that `gnome-shell` and `yaru-theme*` are only required for desktop integration, server installations may ignore them):
 
 ```{shell}
-sudo apt install authd gnome-shell yaru-theme-gnome-shell yaru-theme-gtk yaru-theme-icon yaru-theme-sound
+sudo apt install authd gnome-shell yaru-theme-gnome-shell
 ```
 
 # MS Entra ID broker
