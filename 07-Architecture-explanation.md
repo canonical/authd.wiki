@@ -1,3 +1,8 @@
+> [!NOTE]
+> The authd documentation has been migrated and this wiki is being deprecated.
+> 
+> For the latest information on authd, please refer to [the official authd documentation](https://canonical-authd.readthedocs-hosted.com/en/latest/) .
+
 Authd can help organisations ensure secure identity and access management by enabling seamless cloud-based authentication of Ubuntu machines.
 Here we explain the architecture of authd and some of its design decisions.
 Links are provided at the end to support further reading.
